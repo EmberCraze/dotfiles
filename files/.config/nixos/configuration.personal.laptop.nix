@@ -80,7 +80,7 @@ in
         just
         logseq
         google-chrome
-        orcaIde
+        bbIde
       ]);
   };
 
