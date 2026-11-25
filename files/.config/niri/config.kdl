@@ -614,6 +614,9 @@ binds {
     Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
+    Shift+Print hotkey-overlay-title="Screenshot region + edit" { spawn "~/.config/niri/scripts/screenshot-edit" "region"; }
+    Mod+Shift+Print hotkey-overlay-title="Screenshot screen + edit" { spawn "~/.config/niri/scripts/screenshot-edit" "screen"; }
+    Mod+Alt+R hotkey-overlay-title="Record region (toggle)" { spawn "~/.config/niri/scripts/record-region"; }
 
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here

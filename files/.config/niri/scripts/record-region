@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Toggle screen recording of a selected region with wf-recorder + slurp.
+# First press: select a region (Esc to cancel) and start recording.
+# Second press: stop recording and save.
+
+if pkill -INT -x wf-recorder; then
+    notify-send -t 2000 "Recording stopped" "Saved to ~/Videos"
+    exit 0
+fi
+
+geometry=$(slurp) || exit 0   # Esc cancels
+
+mkdir -p "$HOME/Videos"
+file="$HOME/Videos/rec-$(date +%F_%H-%M-%S).mp4"
+notify-send -t 1500 "Recording started" "Press Mod+Alt+R again to stop"
+# crf: lower = better quality / bigger files (18 ≈ visually lossless, 23 = x264 default)
+exec wf-recorder -g "$geometry" -c libx264 -p crf=18 -p preset=fast -f "$file"

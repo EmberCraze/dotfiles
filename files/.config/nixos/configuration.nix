@@ -55,6 +55,9 @@ in
         # zed-editor
         wl-clipboard # wayland
         grim # screenshot flameshot
+        wf-recorder # screen recording (niri: Mod+Alt+R)
+        slurp # region selection for wf-recorder/grim
+        satty # screenshot annotation editor (niri: Shift+Print)
         # logseq # commented out because of old elektron version
         sox # cloude code voice input
         zathura # pdf reader

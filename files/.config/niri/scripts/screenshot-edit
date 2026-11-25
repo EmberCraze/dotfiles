@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Screenshot + annotate with satty.
+# Usage: screenshot-edit [region|screen]
+set -euo pipefail
+dir="$HOME/Pictures/Screenshots"
+mkdir -p "$dir"
+out="$dir/Screenshot from $(date '+%Y-%m-%d %H-%M-%S').png"
+if [[ "${1:-region}" == "screen" ]]; then
+    grim - | satty --filename - --output-filename "$out" --copy-command wl-copy --early-exit
+else
+    geom=$(slurp -d) || exit 0   # Esc cancels
+    grim -g "$geom" - | satty --filename - --output-filename "$out" --copy-command wl-copy --early-exit
+fi
