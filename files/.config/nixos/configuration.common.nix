@@ -197,7 +197,7 @@ in
     };
 
     programs.niri.enable = true;
-    programs.dms-shell.enable = true;
+    programs.dux-shell.enable = true;
 
     my.sharedUserPackages = with pkgs; [
       neovim
