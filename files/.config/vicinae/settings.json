@@ -26,6 +26,11 @@
          }
       },
       "@knoopx/store.vicinae.nix": {
+         "preferences": {
+            "searchUrl": "https://search.nixos.org/backend/latest-48-nixos-unstable/_search",
+            "homeManagerOptionsUrl": "https://home-manager-options.extranix.com/data/options-master.json",
+            "githubToken": null
+         },
          "entrypoints": {
             "home-manager-options": {
                "enabled": false

@@ -741,5 +741,10 @@
   "dmsWindowsFloatingSeeded": [
     "niri"
   ],
-  "osdPosition": 5
+  "osdPosition": 5,
+  "dashOptions": {
+    "media": {
+      "lyrics": false
+    }
+  }
 }
