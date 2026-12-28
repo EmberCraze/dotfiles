@@ -151,6 +151,18 @@ in
     services.gnome.gnome-keyring.enable = true;
     services.tailscale.enable = true;
     services.fprintd.enable = true;
+    # The Synaptics sensor re-enumerates on resume; if a lock-screen PAM verify
+    # is still holding it, fprintd leaves a ghost device that stays "already
+    # claimed". Stop fprintd before sleep so it starts clean (D-Bus activated).
+    systemd.services.fprintd-sleep = {
+      description = "Stop fprintd across suspend";
+      before = [ "sleep.target" ];
+      wantedBy = [ "sleep.target" ];
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = "${pkgs.systemd}/bin/systemctl stop fprintd.service";
+      };
+    };
     services.upower.enable = true; # for battery indicator in Dank bar
 
     users.defaultUserShell = pkgs.zsh;
