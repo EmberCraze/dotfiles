@@ -5,13 +5,13 @@
 { config, pkgs, ... }:
 
 let
-  bbVersion = "0.48.1";
+  bbVersion = "0.51.0";
   bbAppImage = pkgs.appimageTools.extract {
     pname = "bb";
     version = bbVersion;
     src = pkgs.fetchurl {
       url = "https://github.com/get-bb/bb/releases/download/desktop-v${bbVersion}/bb-${bbVersion}-x86_64.AppImage";
-      sha256 = "df04e14d4735ed0b0922bb6b16a833bece5f45356a63de7d4d847bf7b1d2ced1";
+      sha256 = "bd5147c5eafcd36ae40e6a27f3502a3e9ed9e339bf0aed2c2c996332fa378bad";
     };
   };
   bbIde = pkgs.appimageTools.wrapAppImage {
