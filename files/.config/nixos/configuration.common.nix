@@ -137,8 +137,23 @@ in
       auth include login
     '';
 
+    # Fingerprint is tried before the password at login (also used by greetd).
+    # Give up after 10 seconds or 2 failed scans so typing a password isn't
+    # held up for long. The greeter side is greeterEnableFprint in the DMS
+    # settings.json.
+    security.pam.services.login.rules.auth.fprintd.settings = {
+      max-tries = 2;
+      timeout = 10;
+    };
+
     services.displayManager = {
-      ly.enable = true;
+      # Dux login screen, run by greetd. It copies the DMS theme and wallpaper
+      # from configHome each time it starts.
+      dux-greeter = {
+        enable = true;
+        compositor.name = "niri";
+        configHome = "/home/embercraze";
+      };
       defaultSession = "niri";
     };
 

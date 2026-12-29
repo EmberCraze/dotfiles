@@ -191,6 +191,7 @@
   "lockBeforeSuspend": true,
   "lockScreenPowerOffMonitorsOnLock": true,
   "enableFprint": true,
+  "greeterEnableFprint": true,
   "notificationPopupPosition": 3,
   "osdAlwaysShowValue": true,
   "osdPowerProfileEnabled": true,
