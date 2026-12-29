@@ -1,10 +1,11 @@
-# SHARED: used by BOTH the personal and the work laptop.
+# SHARED: used by ALL machines (both laptops and the personal desktop).
 #
-# Anything added or removed here affects both machines. For one machine only:
-#   personal laptop -> configuration.personal.laptop.nix
-#   work laptop     -> configuration.nix
+# Anything added or removed here affects every machine. For one machine only:
+#   personal laptop  -> configuration.personal.laptop.nix
+#   personal desktop -> configuration.personal.desktop.nix
+#   work laptop      -> configuration.nix
 #
-# This file is imported by those two; don't use it as a machine's entry point.
+# This file is imported by those files; don't use it as a machine's entry point.
 # How to add packages, rebuild and upgrade: see README.md in this directory.
 
 {
@@ -218,7 +219,7 @@ in
     programs.niri.enable = true;
     programs.dux-shell.enable = true;
 
-    # User packages for both machines. Machine-specific ones go in that machine's file.
+    # User packages for all machines. Machine-specific ones go in that machine's file.
     my.sharedUserPackages = with pkgs; [
       neovim
       alacritty
@@ -232,7 +233,6 @@ in
       lsd
       bat
       fzf
-      slack
       wireguard-tools
       lazygit
       flameshot
@@ -264,7 +264,7 @@ in
       uv # python package manager
       stylua # lua code formatter
       feh
-      redshift # eye strain filter
+      gammastep # eye strain filter
       nemo-with-extensions # file browser
       lua-language-server
       bash-language-server
@@ -278,7 +278,6 @@ in
       gimp
       claude-code
       foliate
-      opencode
       jq
       tail-tray
       wdisplays # wayland

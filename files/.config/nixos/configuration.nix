@@ -43,6 +43,7 @@ in
       config.my.sharedUserPackages
       ++ (with pkgs; [
         # Packages for the work laptop only
+        slack
         # dunst  # conflicts with DMS: both claim org.freedesktop.Notifications
         # code-cursor
         # jetbrains.pycharm

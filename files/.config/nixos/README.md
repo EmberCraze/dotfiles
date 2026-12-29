@@ -2,13 +2,14 @@
 
 | File | Applies to |
 | --- | --- |
-| `configuration.common.nix` | Both laptops |
+| `configuration.common.nix` | All machines |
 | `configuration.personal.laptop.nix` | Personal laptop only |
+| `configuration.personal.desktop.nix` | Personal desktop only |
 | `configuration.nix` | Work laptop only |
 | `scripts/` | Browser wrapper scripts used by `configuration.common.nix` |
 
-Each machine file imports `configuration.common.nix`. Never import both machine
-files on the same machine.
+Each machine file imports `configuration.common.nix`. Never import more than one
+machine file on the same machine.
 
 Each machine also has its own `/etc/nixos/configuration.nix`, which is not in
 this repo. It holds the bootloader, hostname and `system.stateVersion`, and
@@ -22,28 +23,29 @@ imports = [
 ];
 ```
 
-On the work laptop, the second path should end in `configuration.nix`.
+On the work laptop, the second path should end in `configuration.nix`; on the
+personal desktop, in `configuration.personal.desktop.nix`.
 
 ## Add or remove a package
 
 1. Find its name at <https://search.nixos.org/packages> (unstable channel).
 2. Edit the right list:
-   - Both laptops: `my.sharedUserPackages` in `configuration.common.nix`
-   - One laptop: `users.users.embercraze.packages` in that machine's file
+   - All machines: `my.sharedUserPackages` in `configuration.common.nix`
+   - One machine: `users.users.embercraze.packages` in that machine's file
 3. Apply it:
 
    ```sh
    sudo nixos-rebuild switch
    ```
 
-To remove a shared package from only one laptop, move it from
-`configuration.common.nix` to the other laptop's file.
+To remove a shared package from only one machine, move it from
+`configuration.common.nix` to the other machines' files.
 
 If a program has a NixOS option (`programs.<name>.enable` or
 `services.<name>.enable`), prefer that over adding the package. Search at
 <https://search.nixos.org/options>.
 
-Changes to the common file reach the other laptop once you commit, push, pull
+Changes to the common file reach the other machines once you commit, push, pull
 there, and rebuild.
 
 ## Upgrade everything
