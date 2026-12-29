@@ -1,4 +1,11 @@
-# Shared NixOS configuration used by both machines.
+# SHARED: used by BOTH the personal and the work laptop.
+#
+# Anything added or removed here affects both machines. For one machine only:
+#   personal laptop -> configuration.personal.laptop.nix
+#   work laptop     -> configuration.nix
+#
+# This file is imported by those two; don't use it as a machine's entry point.
+# How to add packages, rebuild and upgrade: see README.md in this directory.
 
 {
   config,
@@ -211,6 +218,7 @@ in
     programs.niri.enable = true;
     programs.dux-shell.enable = true;
 
+    # User packages for both machines. Machine-specific ones go in that machine's file.
     my.sharedUserPackages = with pkgs; [
       neovim
       alacritty
@@ -246,7 +254,6 @@ in
       killall
       xkill
       playerctl
-      peek
       pnpm
       mpv
       nomacs

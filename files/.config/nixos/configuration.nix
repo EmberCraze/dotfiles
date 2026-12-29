@@ -1,6 +1,8 @@
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
+# WORK LAPTOP only (despite the generic file name). Settings shared with the
+# personal laptop are in configuration.common.nix, which this file imports.
+#
+# After editing, apply with: sudo nixos-rebuild switch
+# How to add packages, rebuild and upgrade: see README.md in this directory.
 
 { config, pkgs, ... }:
 
@@ -40,6 +42,7 @@ in
     packages =
       config.my.sharedUserPackages
       ++ (with pkgs; [
+        # Packages for the work laptop only
         # dunst  # conflicts with DMS: both claim org.freedesktop.Notifications
         # code-cursor
         # jetbrains.pycharm
@@ -63,7 +66,8 @@ in
         hicolor-icon-theme
         papirus-icon-theme
         bbIde
-		codex
+        codex
+        peek # gif screen recorder
       ]);
   };
 

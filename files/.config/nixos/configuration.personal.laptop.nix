@@ -1,40 +1,19 @@
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
+# PERSONAL LAPTOP only. Settings shared with the work laptop are in
+# configuration.common.nix, which this file imports.
+#
+# After editing, apply with: sudo nixos-rebuild switch
+# How to add packages, rebuild and upgrade: see README.md in this directory.
 
 { config, pkgs, ... }:
 
 let
-  orcaVersion = "1.4.197";
-  orcaAppImage = pkgs.appimageTools.extract {
-    pname = "orca";
-    version = orcaVersion;
-    src = pkgs.fetchurl {
-      url = "https://github.com/stablyai/orca/releases/download/v${orcaVersion}/orca-linux.AppImage";
-      sha256 = "0ss14scxg0l10b2mxvafcszp8m6cdnqnnr2clpx11w0z2lnldj2b";
-    };
-  };
-  orcaIde = pkgs.appimageTools.wrapAppImage {
-    pname = "orca";
-    version = orcaVersion;
-    src = orcaAppImage;
-    extraPkgs = pkgs: [ pkgs.libsecret ];
-    extraInstallCommands = ''
-      install -Dm644 ${orcaAppImage}/orca-ide.desktop \
-        $out/share/applications/orca-ide.desktop
-      cp -r ${orcaAppImage}/usr/share/icons $out/share/
-      substituteInPlace $out/share/applications/orca-ide.desktop \
-        --replace-fail "Exec=AppRun %U" "Exec=orca %U"
-    '';
-  };
-
-  bbVersion = "0.47.1";
+  bbVersion = "0.50.1";
   bbAppImage = pkgs.appimageTools.extract {
     pname = "bb";
     version = bbVersion;
     src = pkgs.fetchurl {
       url = "https://github.com/get-bb/bb/releases/download/desktop-v${bbVersion}/bb-${bbVersion}-x86_64.AppImage";
-      sha256 = "ac40a4fdf9a065ff127d39c3f8394aed2e1c79981b9f1ba416dd7bd97175d2c0";
+      sha256 = "7063d187817abaff710afaba039bed78923e464a9006a39231ff04d1764408a8";
     };
   };
   bbIde = pkgs.appimageTools.wrapAppImage {
@@ -62,6 +41,7 @@ in
     packages =
       config.my.sharedUserPackages
       ++ (with pkgs; [
+        # Packages for the personal laptop only
         # networkmanagerapplet
         # dunst
         # code-cursor
@@ -72,21 +52,29 @@ in
         # jujutsu
         # audacity
         inkscape
-        # blender
         android-tools
         scrcpy
         telegram-desktop
         codex
         just
-        logseq
         google-chrome
         bbIde
+        blender
       ]);
   };
 
   nixpkgs.config.permittedInsecurePackages = [
     "electron-37.10.3"
     "electron-39.8.10"
+  ];
+
+  # Wine gaming (Conquer Online private server client, 32-bit DirectX)
+  hardware.graphics.enable = true;
+  hardware.graphics.enable32Bit = true;
+  environment.systemPackages = with pkgs; [
+    wineWow64Packages.stagingFull # wow64 build is in the binary cache; wineWowPackages compiles from source
+    winetricks
+    _7zz # extracts .rar; unrar is unfree and not cached
   ];
 
   programs.openvpn3.enable = true;
