@@ -4,12 +4,12 @@
     "dankActions": {
       "repo": "https://github.com/AvengeMedia/dms-plugins",
       "path": "DankActions",
-      "commit": "3ad0e7845b62a9aca56f7959dd086b2a85655079"
+      "commit": "e48729c399fa81468e5425c0a5b2a1ca1da86138"
     },
     "dankPomodoroTimer": {
       "repo": "https://github.com/AvengeMedia/dms-plugins",
       "path": "DankPomodoroTimer",
-      "commit": "3ad0e7845b62a9aca56f7959dd086b2a85655079"
+      "commit": "e48729c399fa81468e5425c0a5b2a1ca1da86138"
     }
   }
 }
