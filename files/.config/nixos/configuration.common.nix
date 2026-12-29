@@ -228,6 +228,12 @@ in
       wireguard-tools
       lazygit
       flameshot
+      # Used by the niri screenshot/recording shortcuts (files/.config/niri/scripts)
+      wl-clipboard # wayland clipboard
+      grim # screenshots, also used by flameshot
+      slurp # region selection for wf-recorder/grim
+      satty # screenshot annotation editor (niri: Shift+Print)
+      wf-recorder # screen recording (niri: Mod+Alt+R)
       xclip
       gcc
       pyright
